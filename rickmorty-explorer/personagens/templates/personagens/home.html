@@ -1,0 +1,41 @@
+{% extends "personagens/base.html" %}
+{% block conteudo %}
+<h1>Personagens de Rick and Morty</h1>
+
+<form class="busca" method="get">
+  <input type="text" name="nome" placeholder="Buscar por nome..." value="{{ nome }}">
+  <select name="status">
+    <option value="">Todos os status</option>
+    <option value="alive" {% if status == "alive" %}selected{% endif %}>Vivo</option>
+    <option value="dead" {% if status == "dead" %}selected{% endif %}>Morto</option>
+    <option value="unknown" {% if status == "unknown" %}selected{% endif %}>Desconhecido</option>
+  </select>
+  <button class="btn" type="submit">Buscar</button>
+</form>
+
+{% if erro %}<div class="erro">{{ erro }}</div>{% endif %}
+
+{% if personagens %}
+  <p>{{ total }} personagem(ns) encontrado(s)</p>
+  <div class="grid">
+    {% for p in personagens %}
+      <a class="card" href="{% url 'detalhe' p.id %}">
+        <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy">
+        <div class="info">
+          <h3>{{ p.name }}</h3>
+          <span class="badge badge-{{ p.status|lower }}">{{ p.status_pt }}</span><br>
+          <small>{{ p.species }}</small>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="paginas">
+    {% if anterior %}<a class="btn sec" href="?nome={{ nome|urlencode }}&status={{ status|urlencode }}&pagina={{ anterior }}">&larr; Anterior</a>{% endif %}
+    <span>Página {{ pagina }} de {{ total_paginas }}</span>
+    {% if proxima %}<a class="btn sec" href="?nome={{ nome|urlencode }}&status={{ status|urlencode }}&pagina={{ proxima }}">Próxima &rarr;</a>{% endif %}
+  </div>
+{% elif not erro %}
+  <p>Nenhum personagem encontrado.</p>
+{% endif %}
+{% endblock %}

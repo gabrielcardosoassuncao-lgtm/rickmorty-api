@@ -1,0 +1,23 @@
+{% extends "personagens/base.html" %}
+{% block conteudo %}
+<a class="btn sec" href="{% url 'home' %}">&larr; Voltar</a>
+{% if erro %}
+  <div class="erro" style="margin-top:20px">{{ erro }}</div>
+{% else %}
+  <div class="detalhe">
+    <img src="{{ p.image }}" alt="{{ p.name }}">
+    <div>
+      <h1>{{ p.name }}</h1>
+      <span class="badge badge-{{ p.status|lower }}">{{ p.status_pt }}</span>
+      <dl>
+        <dt>Espécie</dt><dd>{{ p.species }}</dd>
+        {% if p.type %}<dt>Tipo</dt><dd>{{ p.type }}</dd>{% endif %}
+        <dt>Gênero</dt><dd>{{ p.gender }}</dd>
+        <dt>Origem</dt><dd>{{ p.origin.name }}</dd>
+        <dt>Última localização</dt><dd>{{ p.location.name }}</dd>
+        <dt>Aparece em</dt><dd>{{ p.episode|length }} episódio(s)</dd>
+      </dl>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}
